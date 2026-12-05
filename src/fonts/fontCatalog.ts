@@ -1,7 +1,9 @@
 import {
   getCustomFontCssFamily,
+  getCustomFontIdCssFamily,
   isCustomFontRef,
   parseCustomFontHash,
+  parseCustomFontId,
 } from "./fontRefs";
 
 export type FontCategory =
@@ -107,6 +109,11 @@ export function resolveFontFamilyCss(
   fallback = DEFAULT_FONT_FAMILY,
 ) {
   if (!family) return formatFontFamilyCss(fallback);
+
+  const customFontId = parseCustomFontId(family);
+  if (customFontId) {
+    return formatFontFamilyCss(getCustomFontIdCssFamily(customFontId));
+  }
 
   const customHash = parseCustomFontHash(family);
   if (customHash) {

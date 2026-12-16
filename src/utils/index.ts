@@ -113,6 +113,7 @@ export const resolveShapeValue = (shape: Shape | SizeValue | number) => {
     return resolvedRadius;
 };
 
+export * from "./colorPicker";
 export * from "./colorRegex";
 export * from "./colorUtils";
 export * from "./controlSize";

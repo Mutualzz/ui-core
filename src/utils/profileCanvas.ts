@@ -19,6 +19,12 @@ export const isProfileBlockOnlyMe = (block: {
     visibility?: string | null;
 }) => !!block.hidden || block.visibility === "nobody";
 
+export const isProfileBlockNotShownOnDesktop = (block: {
+    hidden?: boolean | null;
+    visibility?: string | null;
+    hiddenOnDesktop?: boolean | null;
+}) => isProfileBlockOnlyMe(block) || !!block.hiddenOnDesktop;
+
 export const isProfileBlockFriendsOnly = (block: {
     visibility?: string | null;
 }) => block.visibility === "friends";
@@ -92,6 +98,24 @@ export const percentToPixels = (
         top: (block.y / 100) * unit,
         width: (block.width / 100) * unit,
         height: (block.height / 100) * unit,
+    };
+};
+
+export const alignRectToPixels = (
+    rect: PixelRect,
+    pixelScale: number,
+): PixelRect => {
+    if (!(pixelScale > 0)) return rect;
+    const align = (value: number) =>
+        Math.round(value * pixelScale) / pixelScale;
+    const left = align(rect.left);
+    const top = align(rect.top);
+
+    return {
+        left,
+        top,
+        width: align(rect.left + rect.width) - left,
+        height: align(rect.top + rect.height) - top,
     };
 };
 

@@ -40,6 +40,7 @@ export interface ProfileBlockAppearanceInput {
     borderWidth?: number | null;
     borderStyle?: string | null;
     borderColor?: string | null;
+    hideOutline?: boolean | null;
     shadow?: string | null;
     shadowColor?: string | null;
     opacity?: number | null;

@@ -125,6 +125,7 @@ export * from "./profileBackground";
 export * from "./profileBlockChrome";
 export * from "./profileBlockAppearance";
 export * from "./profileCanvas";
+export * from "./profileDrawPaths";
 export * from "./profileImage";
 export * from "./randomColor";
 export * from "./resolveColors";

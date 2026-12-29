@@ -75,8 +75,7 @@ const Interactive: FC<InteractiveProps> = ({ onMove, onDown, ...props }) => {
 
     const handleMoveStart = useCallback(
         (event: React.MouseEvent | React.TouchEvent) => {
-            const activeEl = document.activeElement as HTMLElement | null;
-            activeEl?.blur();
+            container.current?.focus({ preventScroll: true });
             preventDefaultMove(event.nativeEvent);
             if (!isValid(event.nativeEvent)) return;
             if (!container.current) return;
